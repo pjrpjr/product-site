@@ -86,7 +86,7 @@ a{{color:var(--acc)}}
 <p style="color:#64748b;font-size:14px">单位是 <b>元/刀</b>：每 1 美元面值的报价（人民币）。不是面值百分比。</p>
 {block("Gemini")}{block("Claude")}{block("OpenAI")}
 {trend}
-<p style="margin-top:26px;font-size:14px;color:#64748b">想每天收到变动通知？发一封空邮件到 <a href="mailto:prices@fastmesh.dev?subject=subscribe">prices@fastmesh.dev</a>（标题写 subscribe），每天早上发一次变动。</p>
+<p style="margin-top:26px;font-size:14px;color:#64748b">想每天收到变动通知？发一封空邮件到 <a href="mailto:ceo@fastmesh.dev?subject=subscribe">ceo@fastmesh.dev</a>（标题写 subscribe），每天早上发一次变动。</p>
 <footer>每日更新 · 数据来自公开目录，仅作行情参考 · <a href="/">capcheck</a></footer>
 </div></html>"""
 
