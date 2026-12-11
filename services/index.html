@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>验号服务 — 付款前先知道它能不能用</title>
+<meta name="description" content="Vertex Gemini 服务账号预检：拿 SA 换 token，对 18 个模型逐个发真实请求，5 分钟出 PASS/REJECT/BROKEN 判定。">
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#0b5fff}
+body{margin:0;font:16px/1.65 -apple-system,Inter,Segoe UI,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:64px 22px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.lead{color:var(--mut);font-size:18px;margin:0 0 28px}
+h2{font-size:19px;margin:36px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left}
+th{color:var(--mut);font-weight:600;font-size:13px}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.5}
+code{background:#f4f5f7;padding:2px 5px;border-radius:4px;font-size:14px}
+.warn{border-left:3px solid #f59e0b;background:#fffbeb;padding:12px 14px;font-size:14px;margin:18px 0}
+.cta{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:18px;margin:24px 0}
+a{color:var(--acc)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+</style>
+<div class="wrap">
+<h1>付款前，先知道它能不能用</h1>
+<p class="lead">Vertex Gemini 服务账号预检。拿 SA 换 token，对 18 个模型逐个发真实请求，5 分钟出判定。</p>
+
+<h2>为什么需要</h2>
+<p>同一批货里，能服务 <b>16–18 个模型</b>的号存活率 <b>9.6%</b>；只能服务 <b>0–5 个</b>的只有 <b>3.5%</b> —— 而后者占了池子的 <b>23%</b>。</p>
+<p>问题是：<code>servedModelCount</code> 只有<b>上架之后</b>才显示。付款前看不出来。</p>
+
+<h2>我们测什么</h2>
+<table>
+<tr><th>判定</th><th>条件</th><th>含义</th></tr>
+<tr><td><b style="color:#16a34a">PASS</b></td><td>可服务 ≥16 个模型</td><td>结构合格（基准存活率 9.6%）</td></tr>
+<tr><td><b style="color:#dc2626">REJECT</b></td><td>可服务 &lt;16 个模型</td><td>残号（≤5 个时存活率仅 3.5%）</td></tr>
+<tr><td><b style="color:#64748b">BROKEN</b></td><td>换不到 access_token</td><td>凭据本身不可用</td></tr>
+</table>
+
+<h2>一次真实检测（样例）</h2>
+<pre>{
+  "account": "demo-123@demo-project-123.iam.gserviceaccount.com",
+  "count": 0,
+  "min_required": 16,
+  "ok": false,
+  "errors": ["SA 私钥不可用（Could not deserialize key data）"],
+  "checked_at": "2026-12-11T18:19:54Z"
+}</pre>
+<p style="font-size:14px;color:#64748b">这是私钥损坏的测试号跑出来的真报告——它证明检测能识别"根本换不到 token"的号。</p>
+
+<div class="warn">
+<b>不承诺什么</b>：不承诺能活多久（≥16 个模型的基准存活也只有 9.6%）；不承诺能烧（派量是台子的策略）；<b>只读判定，不改配置、不留私钥</b>。
+</div>
+
+<h2>价格</h2>
+<table>
+<tr><th>方案</th><th>价格</th><th>交付</th></tr>
+<tr><td>单个号</td><td><b>¥15</b></td><td>5 分钟内出报告</td></tr>
+<tr><td>10 个批量</td><td><b>¥100</b></td><td>平均 ¥10/号</td></tr>
+</table>
+<p style="font-size:14px;color:#64748b">参照：一个 $300 面值的号卖 ¥540。花 ¥15 把 23% 的残号挡掉，期望值上是划算的。</p>
+
+<div class="cta">
+<b>先免费测一个</b>：把你的 SA JSON 发到 <a href="mailto:ceo@fastmesh.dev?subject=验号">ceo@fastmesh.dev</a>，
+标题写「验号」，我们回你一份判定报告。测不准不用付。
+</div>
+
+<h2>也可以自己测（开源）</h2>
+<p>同样的逻辑开源在 <a href="https://github.com/pjrpjr/fastmesh-verify">github.com/pjrpjr/fastmesh-verify</a>，
+一条命令、零依赖、不需要先有 key 就能验证它工作。</p>
+
+<footer>FastMesh · <a href="/prices/">跑付台价盘</a> · <a href="/">capcheck</a> · ceo@fastmesh.dev</footer>
+</div></html>
