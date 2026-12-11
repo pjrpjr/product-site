@@ -60,15 +60,27 @@ def render_delta(hist):
 
 
 def render_headline(rows):
-    """从当天数据自动生成一句结论；无数据时诚实留空。"""
+    """按平台分别算高低点。Gemini 与 Claude 不是同一个商品，不能混在一起比。"""
     if not rows:
         return ""
-    lo = min(rows, key=lambda r: r["price"])
-    hi = max(rows, key=lambda r: r["price"])
-    spread = hi["price"] - lo["price"]
-    return (f'<div style="background:#f8fafc;border-left:3px solid #0b5fff;padding:12px 14px;margin:16px 0;font-size:15px">'
-            f'<b>今日</b>：低点 <b>{lo["price"]:.1f}</b> 在 {lo["name"]}，高点 <b>{hi["price"]:.1f}</b> 在 {hi["name"]}，'
-            f'价差 <b>{spread:.1f} 元/刀</b>（约 {spread/max(lo["price"],0.01):.0%}）。</div>')
+    by = {}
+    for r in rows:
+        by.setdefault(r["platform"], []).append(r)
+    parts = []
+    for plat in ("Gemini", "Claude", "OpenAI"):
+        items = by.get(plat) or []
+        if len(items) < 2:
+            continue
+        lo = min(items, key=lambda r: r["price"])
+        hi = max(items, key=lambda r: r["price"])
+        spread = hi["price"] - lo["price"]
+        parts.append(f'{plat} <b>{lo["price"]:.1f}</b>（{lo["name"]}）→ <b>{hi["price"]:.1f}</b>（{hi["name"]}），'
+                     f'价差 {spread:.1f} 元/刀')
+    if not parts:
+        return ""
+    return ('<div style="background:#f8fafc;border-left:3px solid #0b5fff;padding:12px 14px;margin:16px 0;font-size:15px">'
+            '<b>今日（同平台内比较）</b>：' + '；'.join(parts) + '。'
+            '<span style="color:#64748b;font-size:13px"> 不同平台是不同商品，价格不可直接横向比较。</span></div>')
 
 def render_trend(hist):
     if len(hist) < 2:
