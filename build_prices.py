@@ -37,7 +37,21 @@ def parse(html):
             owner.setdefault("tiers", []).append({"tier": m.group(1), "price": float(m.group(2))})
     return updated, rows
 
-def render(updated, rows, ts):
+def render_trend(hist):
+    if len(hist) < 2:
+        return '<h2>价格趋势</h2><p style="color:#64748b;font-size:14px">首日记录，明日起显示变动。</p>'
+    names = sorted({n for h in hist for n in h.get("prices", {})})
+    head = "".join(f"<th>{h['day'][5:]}</th>" for h in hist[-7:])
+    body = ""
+    for n in names:
+        cells = ""
+        for h in hist[-7:]:
+            v = h.get("prices", {}).get(n)
+            cells += f"<td class='p'>{v:.1f}</td>" if v is not None else "<td class='n'>—</td>"
+        body += f"<tr><td>{n}</td>{cells}</tr>"
+    return f"<h2>价格趋势（近 7 次）</h2><table><tr><th>号台</th>{head}</tr>{body}</table>"
+
+def render(updated, rows, ts, trend=""):
     by = {}
     for r in rows: by.setdefault(r["platform"], []).append(r)
     def block(plat):
@@ -71,6 +85,8 @@ a{{color:var(--acc)}}
 <div class="sub">来源：公开号台目录 · 页面标注更新于 {updated or '—'} · 抓取于 {ts}</div>
 <p style="color:#64748b;font-size:14px">单位是 <b>元/刀</b>：每 1 美元面值的报价（人民币）。不是面值百分比。</p>
 {block("Gemini")}{block("Claude")}{block("OpenAI")}
+{trend}
+<p style="margin-top:26px;font-size:14px;color:#64748b">想每天收到变动通知？发一封空邮件到 <a href="mailto:prices@fastmesh.dev?subject=subscribe">prices@fastmesh.dev</a>（标题写 subscribe），每天早上发一次变动。</p>
 <footer>每日更新 · 数据来自公开目录，仅作行情参考 · <a href="/">capcheck</a></footer>
 </div></html>"""
 
@@ -79,10 +95,36 @@ if __name__ == "__main__":
     updated, rows = parse(html)
     ts = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     os.makedirs("prices", exist_ok=True)
-    out = render(updated, rows, ts)
+    hist_loaded = []
+    if os.path.exists("prices/history.jsonl"):
+        for line in open("prices/history.jsonl", encoding="utf-8"):
+            line=line.strip()
+            if line:
+                try: hist_loaded.append(json.loads(line))
+                except Exception: pass
+    trend = render_trend(hist_loaded)
+    out = render(updated, rows, ts, trend)
     open("prices/index.html","w",encoding="utf-8").write(out)
     json.dump({"updated":updated,"fetched_at":ts,"rows":rows},
               open("prices/data.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 历史序列：每次抓取追加一行（同一天重复抓取会覆盖当天末尾那条）
+    import datetime as _dt
+    hist_path = "prices/history.jsonl"
+    day = ts[:10]
+    snap = {"day": day, "fetched_at": ts, "updated": updated,
+            "prices": {r["name"]: r["price"] for r in rows}}
+    hist = []
+    if os.path.exists(hist_path):
+        for line in open(hist_path, encoding="utf-8"):
+            line = line.strip()
+            if line:
+                try: hist.append(json.loads(line))
+                except Exception: pass
+    hist = [h for h in hist if h.get("day") != day] + [snap]
+    hist.sort(key=lambda h: h["day"])
+    with open(hist_path, "w", encoding="utf-8") as f:
+        for h in hist:
+            f.write(json.dumps(h, ensure_ascii=False) + "\n")
     print(f"parsed {len(rows)} rows | updated={updated} | fetched={ts}")
     for r in rows[:12]:
         print(f"  {r['platform']:<7} {r['name']:<14} {r['price']:>4} /刀  {r.get('note','')[:30]}")
