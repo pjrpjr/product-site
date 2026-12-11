@@ -37,6 +37,27 @@ def parse(html):
             owner.setdefault("tiers", []).append({"tier": m.group(1), "price": float(m.group(2))})
     return updated, rows
 
+def render_delta(hist):
+    """页面顶部的本周变动摘要。数据点 <2 时诚实地说没有。"""
+    if len(hist) < 2:
+        return ('<div style="border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin:18px 0;'
+                'font-size:14px;color:#475569"><b>本周变动</b>：首日记录，明日起显示各台涨跌。</div>')
+    first, last = hist[-7], hist[-1]
+    moves = []
+    for n, v in last.get("prices", {}).items():
+        old = first.get("prices", {}).get(n)
+        if old is None: continue
+        d = v - old
+        if abs(d) < 1e-9: continue
+        arrow = "↑" if d > 0 else "↓"
+        moves.append(f"<span style='margin-right:14px'>{n} {old:.1f}{arrow}{v:.1f}（{d:+.1f}）</span>")
+    if not moves:
+        body = "各台报价与首次记录持平。"
+    else:
+        body = "".join(moves)
+    return (f'<div style="border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin:18px 0;'
+            f'font-size:14px;color:#475569"><b>本周变动</b>（{first["day"][5:]} → {last["day"][5:]}）：{body}</div>')
+
 def render_trend(hist):
     if len(hist) < 2:
         return '<h2>价格趋势</h2><p style="color:#64748b;font-size:14px">首日记录，明日起显示变动。</p>'
@@ -51,7 +72,7 @@ def render_trend(hist):
         body += f"<tr><td>{n}</td>{cells}</tr>"
     return f"<h2>价格趋势（近 7 次）</h2><table><tr><th>号台</th>{head}</tr>{body}</table>"
 
-def render(updated, rows, ts, trend=""):
+def render(updated, rows, ts, trend="", delta=""):
     by = {}
     for r in rows: by.setdefault(r["platform"], []).append(r)
     def block(plat):
@@ -82,6 +103,7 @@ a{{color:var(--acc)}}
 </style>
 <div class="wrap">
 <h1>跑付台价盘</h1>
+{delta}
 <div class="sub">来源：公开号台目录 · 页面标注更新于 {updated or '—'} · 抓取于 {ts}</div>
 <p style="color:#64748b;font-size:14px">单位是 <b>元/刀</b>：每 1 美元面值的报价（人民币）。不是面值百分比。</p>
 <h2>怎么看这个价</h2>
@@ -114,7 +136,8 @@ if __name__ == "__main__":
                 try: hist_loaded.append(json.loads(line))
                 except Exception: pass
     trend = render_trend(hist_loaded)
-    out = render(updated, rows, ts, trend)
+    delta = render_delta(hist_loaded)
+    out = render(updated, rows, ts, trend, delta)
     open("prices/index.html","w",encoding="utf-8").write(out)
     json.dump({"updated":updated,"fetched_at":ts,"rows":rows},
               open("prices/data.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
