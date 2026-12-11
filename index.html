@@ -58,6 +58,17 @@ capcheck report keys.jsonl.result.jsonl</code></pre>
 <h2>Market data</h2>
 <p>Daily AI-credit relay price board (元/刀) — <a href="/prices/">跑付台价盘</a>.</p>
 
+<h2>Try it in one line (no key needed)</h2>
+<pre><code>pip install "git+https://github.com/pjrpjr/fastmesh-verify.git"
+capcheck key --kind relay --key no-key-needed --base https://text.pollinations.ai/openai
+
+# → [ALIVE] relay status=200 259ms models=1</code></pre>
+<p>Then point it at the credential you actually care about. A dead key returns exit code
+<code>2</code> and a reason:</p>
+<pre><code>capcheck key --kind gemini --key AIzaINVALID
+# → [DEAD] gemini status=400 1009ms models=0
+#          error: API key not valid. Please pass a valid API key.</code></pre>
+
 <h2>Why it exists</h2>
 <p>Resold AI capacity — relay keys, trial projects, enterprise quotas — fails silently.
 The buyer's risk is not price, it is capacity that stops working mid-run: a long coding or
