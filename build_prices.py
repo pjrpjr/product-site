@@ -21,13 +21,20 @@ def parse(html):
         pass
     # 每条形如：<平台> 收量中 <台名> <说明> <价> / 刀 ...
     pat = re.compile(r"(Gemini|Claude|OpenAI)\s*收量中\s*([A-Za-z0-9\-\u4e00-\u9fa5]+)\s*(.{0,60}?)\s*([0-9]+(?:\.[0-9]+)?)\s*(?:↑\s*)?/\s*刀", re.S)
+    anchors = []
     for m in pat.finditer(t):
-        rows.append({"platform": m.group(1), "name": m.group(2).strip(),
-                     "note": re.sub(r"\s+"," ",m.group(3)).strip()[:40],
-                     "price": float(m.group(4))})
-    # 多档报价（保量/不保量）单列
+        r = {"platform": m.group(1), "name": m.group(2).strip(),
+             "note": re.sub(r"\s+"," ",m.group(3)).strip()[:40],
+             "price": float(m.group(4))}
+        rows.append(r); anchors.append((m.start(), r))
+    # 多档报价按位置归属到最近的上一行（别串行）
     for m in re.finditer(r"(保量\d*W?额度|不保量)\s*([0-9]+(?:\.[0-9]+)?)\s*/\s*刀", t):
-        if rows: rows[-1].setdefault("tiers", []).append({"tier": m.group(1), "price": float(m.group(2))})
+        owner = None
+        for pos, r in anchors:
+            if pos <= m.start(): owner = r
+            else: break
+        if owner is not None:
+            owner.setdefault("tiers", []).append({"tier": m.group(1), "price": float(m.group(2))})
     return updated, rows
 
 def render(updated, rows, ts):

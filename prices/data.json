@@ -1,12 +1,22 @@
 {
  "updated": "2026/12/11 23:57",
- "fetched_at": "2026-12-12 00:43",
+ "fetched_at": "2026-12-12 00:44",
  "rows": [
   {
    "platform": "Gemini",
    "name": "Gemini-G1",
    "note": "保量1W额度",
-   "price": 2.4
+   "price": 2.4,
+   "tiers": [
+    {
+     "tier": "保量1W额度",
+     "price": 2.4
+    },
+    {
+     "tier": "不保量",
+     "price": 2.3
+    }
+   ]
   },
   {
    "platform": "Gemini",
@@ -18,7 +28,17 @@
    "platform": "Gemini",
    "name": "Gemini-Never",
    "note": "保量1W额度",
-   "price": 2.4
+   "price": 2.4,
+   "tiers": [
+    {
+     "tier": "保量1W额度",
+     "price": 2.4
+    },
+    {
+     "tier": "不保量",
+     "price": 2.3
+    }
+   ]
   },
   {
    "platform": "Gemini",
@@ -48,25 +68,7 @@
    "platform": "Claude",
    "name": "Claude-Tmdapi",
    "note": "OP",
-   "price": 3.8,
-   "tiers": [
-    {
-     "tier": "保量1W额度",
-     "price": 2.4
-    },
-    {
-     "tier": "不保量",
-     "price": 2.3
-    },
-    {
-     "tier": "保量1W额度",
-     "price": 2.4
-    },
-    {
-     "tier": "不保量",
-     "price": 2.3
-    }
-   ]
+   "price": 3.8
   }
  ]
 }
