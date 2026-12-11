@@ -104,7 +104,7 @@ a{{color:var(--acc)}}
 <div class="wrap">
 <h1>跑付台价盘</h1>
 {delta}
-<div class="sub">来源：公开号台目录 · 页面标注更新于 {updated or '—'} · 抓取于 {ts}</div>
+<div class="sub">来源：公开号台目录 · 交叉校验：@Chunusjg 12-11 行情（VT 160%–200%） · 页面标注更新于 {updated or '—'} · 抓取于 {ts}</div>
 <p style="color:#64748b;font-size:14px">单位是 <b>元/刀</b>：每 1 美元面值的报价（人民币）。不是面值百分比。</p>
 <h2>怎么看这个价</h2>
 <table>
