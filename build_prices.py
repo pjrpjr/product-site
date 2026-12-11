@@ -120,6 +120,11 @@ a{{color:var(--acc)}}
 {block("Gemini")}{block("Claude")}{block("OpenAI")}
 {trend}
 <p style="margin-top:26px;font-size:14px;color:#64748b">想每天收到变动通知？发一封空邮件到 <a href="mailto:ceo@fastmesh.dev?subject=subscribe">ceo@fastmesh.dev</a>（标题写 subscribe），每天早上发一次变动。</p>
+<div style="margin-top:22px;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;color:#475569">
+<b>这个页是谁做的</b>：每天自动抓取公开号台目录生成，无人工编辑。发现漏台、错价或某个台已经停收，欢迎直接指正：
+<a href="mailto:ceo@fastmesh.dev?subject=价盘纠错">ceo@fastmesh.dev</a>。
+我们会在下一次自动更新时修正，并把来源记在页上。
+</div>
 <footer>每日更新 · 数据来自公开目录，仅作行情参考 · <a href="/">capcheck</a></footer>
 </div></html>"""
 
