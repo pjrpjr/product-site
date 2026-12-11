@@ -58,6 +58,18 @@ def render_delta(hist):
     return (f'<div style="border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin:18px 0;'
             f'font-size:14px;color:#475569"><b>本周变动</b>（{first["day"][5:]} → {last["day"][5:]}）：{body}</div>')
 
+
+def render_headline(rows):
+    """从当天数据自动生成一句结论；无数据时诚实留空。"""
+    if not rows:
+        return ""
+    lo = min(rows, key=lambda r: r["price"])
+    hi = max(rows, key=lambda r: r["price"])
+    spread = hi["price"] - lo["price"]
+    return (f'<div style="background:#f8fafc;border-left:3px solid #0b5fff;padding:12px 14px;margin:16px 0;font-size:15px">'
+            f'<b>今日</b>：低点 <b>{lo["price"]:.1f}</b> 在 {lo["name"]}，高点 <b>{hi["price"]:.1f}</b> 在 {hi["name"]}，'
+            f'价差 <b>{spread:.1f} 元/刀</b>（约 {spread/max(lo["price"],0.01):.0%}）。</div>')
+
 def render_trend(hist):
     if len(hist) < 2:
         return '<h2>价格趋势</h2><p style="color:#64748b;font-size:14px">首日记录，明日起显示变动。</p>'
@@ -72,7 +84,7 @@ def render_trend(hist):
         body += f"<tr><td>{n}</td>{cells}</tr>"
     return f"<h2>价格趋势（近 7 次）</h2><table><tr><th>号台</th>{head}</tr>{body}</table>"
 
-def render(updated, rows, ts, trend="", delta=""):
+def render(updated, rows, ts, trend="", delta="", headline=""):
     by = {}
     for r in rows: by.setdefault(r["platform"], []).append(r)
     def block(plat):
@@ -103,7 +115,7 @@ a{{color:var(--acc)}}
 </style>
 <div class="wrap">
 <h1>跑付台价盘</h1>
-{delta}
+{delta}{headline}
 <div class="sub">来源：公开号台目录 · 交叉校验：@Chunusjg 12-11 行情（VT 160%–200%） · 页面标注更新于 {updated or '—'} · 抓取于 {ts}</div>
 <p style="color:#64748b;font-size:14px">单位是 <b>元/刀</b>：每 1 美元面值的报价（人民币）。不是面值百分比。</p>
 <h2>这个价意味着什么</h2>
@@ -161,8 +173,9 @@ if __name__ == "__main__":
                 try: hist_loaded.append(json.loads(line))
                 except Exception: pass
     trend = render_trend(hist_loaded)
+    headline = render_headline(rows)
     delta = render_delta(hist_loaded)
-    out = render(updated, rows, ts, trend, delta)
+    out = render(updated, rows, ts, trend, delta, headline)
     open("prices/index.html","w",encoding="utf-8").write(out)
     json.dump({"updated":updated,"fetched_at":ts,"rows":rows},
               open("prices/data.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
