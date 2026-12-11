@@ -84,6 +84,17 @@ a{{color:var(--acc)}}
 <h1>跑付台价盘</h1>
 <div class="sub">来源：公开号台目录 · 页面标注更新于 {updated or '—'} · 抓取于 {ts}</div>
 <p style="color:#64748b;font-size:14px">单位是 <b>元/刀</b>：每 1 美元面值的报价（人民币）。不是面值百分比。</p>
+<h2>怎么看这个价</h2>
+<table>
+<tr><th>写法</th><th>含义</th></tr>
+<tr><td><b>元/刀</b></td><td>每 1 美元面值付多少人民币。1.8 元/刀 = 面值的 25.4%，业内也写作「180%」。</td></tr>
+<tr><td><b>保量 / 不保量</b></td><td>保量 = 台子承诺收满约定额度；不保量 = 收多少算多少，通常便宜 0.1 元/刀。</td></tr>
+<tr><td><b>带 4N</b></td><td>能跑 Gemini 4 Neon 等新模型，比只跑老模型贵一档。</td></tr>
+<tr><td><b>T3 / T4</b></td><td>配额档位。T 越高，单价越高（同一份额度能卖更多）。</td></tr>
+<tr><td><b>结算</b></td><td>目录里写「24H 随时结算」，实际口径以台子详情为准。</td></tr>
+</table>
+<p style="font-size:14px;color:#64748b">换算：<code>面值 $300 × 1.8 元/刀 ≈ ¥540</code>。别把「180%」当成面值的 180%——那是 6 倍误差，我们踩过。</p>
+
 {block("Gemini")}{block("Claude")}{block("OpenAI")}
 {trend}
 <p style="margin-top:26px;font-size:14px;color:#64748b">想每天收到变动通知？发一封空邮件到 <a href="mailto:ceo@fastmesh.dev?subject=subscribe">ceo@fastmesh.dev</a>（标题写 subscribe），每天早上发一次变动。</p>
