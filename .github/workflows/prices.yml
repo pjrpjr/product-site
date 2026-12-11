@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: prices
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-24.04
@@ -21,4 +24,5 @@ jobs:
           git add prices/
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "prices: auto refresh $(date -u +%FT%TZ)"
+          git pull --rebase origin main
           git push
