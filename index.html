@@ -1,26 +1,78 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FastMesh — capacity infrastructure for AI agents</title>
+<title>capcheck — verify AI capacity before you pay for it</title>
+<meta name="description" content="A dead API key costs more than the key. capcheck answers alive/dead, latency, and model coverage in one call — with a timestamped verdict you can attach to a delivery.">
 <style>
-:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0}
-*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,Inter,Segoe UI,sans-serif;color:var(--ink)}
-.wrap{max-width:760px;margin:0 auto;padding:88px 24px}
-h1{font-size:40px;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
-p.lead{font-size:19px;color:var(--mut);margin:0 0 36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:36px 0}
-.card{border:1px solid var(--line);border-radius:12px;padding:18px}
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#0b5fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,Inter,Segoe UI,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:780px;margin:0 auto;padding:84px 24px}
+h1{font-size:42px;line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+p.lead{font-size:19px;color:var(--mut);margin:0 0 30px}
+h2{font-size:20px;margin:44px 0 12px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:28px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px}
 .card b{display:block;margin-bottom:6px}.card span{color:var(--mut);font-size:14px}
-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:10px;overflow:auto;font-size:13.5px;line-height:1.55}
 code{background:#f4f5f7;padding:2px 6px;border-radius:5px;font-size:14px}
+pre code{background:none;padding:0}
+a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:14px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+th{color:var(--mut);font-weight:600}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 </style>
 <div class="wrap">
-<h1>Capacity infrastructure for AI agents.</h1>
-<p class="lead">We supply verified model capacity — throughput you can rely on, with replacement guarantees when a key dies mid-run.</p>
+<h1>Verify AI capacity<br>before you pay for it.</h1>
+<p class="lead">A dead API key costs more than the key — it costs the job that was running on it.
+<code>capcheck</code> answers three questions in one call: is it alive, how much latency does it add,
+and which models does it actually serve.</p>
+
 <div class="grid">
-<div class="card"><b>Verified supply</b><span>Every unit is checked against the provider before it ships.</span></div>
-<div class="card"><b>Guaranteed burn</b><span>Key dies during a long job? Replaced in 2 hours, or refunded.</span></div>
-<div class="card"><b>Metered settlement</b><span>Pay per delivered volume, reconciled daily.</span></div>
+<div class="card"><b>Alive or dead</b><span>Reads the provider's own surface and returns a verdict, not a guess.</span></div>
+<div class="card"><b>Measured latency</b><span>Milliseconds per probe, so a slow relay is visible before it hurts.</span></div>
+<div class="card"><b>Model coverage</b><span>The exact models the credential can reach — not the ones the listing promised.</span></div>
 </div>
-<p>Capacity is allocated in weekly lots. Engineering teams get an API endpoint, a quota, and a settlement report.</p>
-<footer>FastMesh · <code>ops@fastmesh.dev</code></footer>
+
+<h2>Install</h2>
+<pre><code>pip install capcheck
+# or from source
+git clone https://github.com/pjrpjr/fastmesh-verify &amp;&amp; cd fastmesh-verify
+pip install -e .</code></pre>
+<p>Zero runtime dependencies. Python 3.9+.</p>
+
+<h2>Use</h2>
+<pre><code>capcheck key --kind openai    --key sk-...
+capcheck key --kind gemini    --key AIza...
+capcheck key --kind anthropic --key sk-ant-...
+capcheck key --kind relay     --key sk-... --base https://gw.example.com/v1
+
+capcheck batch keys.jsonl      # jsonl: {"kind","key","base?","model?","label?"}
+capcheck report keys.jsonl.result.jsonl</code></pre>
+
+<h2>What a verdict looks like</h2>
+<pre><code>[ALIVE] openai status=200 412ms models=52
+[DEAD]  gemini status=400 1009ms models=0
+        error: API key not valid. Please pass a valid API key.</code></pre>
+<p>Exit codes: <code>0</code> all alive, <code>2</code> something dead — safe to gate a pipeline on it.</p>
+
+<h2>Why it exists</h2>
+<p>Resold AI capacity — relay keys, trial projects, enterprise quotas — fails silently.
+The buyer's risk is not price, it is capacity that stops working mid-run: a long coding or
+distillation job dies at hour three and the whole run is lost.</p>
+<p><code>capcheck</code> turns <em>“trust me, it works”</em> into a timestamped, machine-readable
+verdict you can attach to a delivery, re-check on a schedule, or use to arbitrate a refund.</p>
+
+<table>
+<tr><th>Field</th><th>What it means</th></tr>
+<tr><td><code>alive</code></td><td>The provider accepted the credential on a real request</td></tr>
+<tr><td><code>latency_ms</code></td><td>End-to-end time of that request</td></tr>
+<tr><td><code>model_count</code></td><td>Models the credential can actually reach</td></tr>
+<tr><td><code>checked_at</code></td><td>UTC timestamp — a verdict is only valid for that moment</td></tr>
+</table>
+
+<h2>What it does not do</h2>
+<p>No credential storage, no proxy, no resale. Keys are passed on the command line or from a file
+and never written to disk.</p>
+
+<footer>capcheck · MIT · <a href="https://github.com/pjrpjr/fastmesh-verify">github.com/pjrpjr/fastmesh-verify</a> · <code>ops@fastmesh.dev</code></footer>
 </div></html>
