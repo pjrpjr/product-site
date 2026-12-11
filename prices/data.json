@@ -1,0 +1,72 @@
+{
+ "updated": "2026/12/11 23:57",
+ "fetched_at": "2026-12-12 00:43",
+ "rows": [
+  {
+   "platform": "Gemini",
+   "name": "Gemini-G1",
+   "note": "保量1W额度",
+   "price": 2.4
+  },
+  {
+   "platform": "Gemini",
+   "name": "Gemini-量序",
+   "note": "全模型",
+   "price": 2.2
+  },
+  {
+   "platform": "Gemini",
+   "name": "Gemini-Never",
+   "note": "保量1W额度",
+   "price": 2.4
+  },
+  {
+   "platform": "Gemini",
+   "name": "Gemini-镜衡",
+   "note": "全模型",
+   "price": 1.6
+  },
+  {
+   "platform": "Claude",
+   "name": "Claude-supper",
+   "note": "OP",
+   "price": 3.5
+  },
+  {
+   "platform": "Claude",
+   "name": "Claude-闪电",
+   "note": "OP",
+   "price": 2.8
+  },
+  {
+   "platform": "Claude",
+   "name": "Claude-Rix",
+   "note": "OP",
+   "price": 2.9
+  },
+  {
+   "platform": "Claude",
+   "name": "Claude-Tmdapi",
+   "note": "OP",
+   "price": 3.8,
+   "tiers": [
+    {
+     "tier": "保量1W额度",
+     "price": 2.4
+    },
+    {
+     "tier": "不保量",
+     "price": 2.3
+    },
+    {
+     "tier": "保量1W额度",
+     "price": 2.4
+    },
+    {
+     "tier": "不保量",
+     "price": 2.3
+    }
+   ]
+  }
+ ]
+}
