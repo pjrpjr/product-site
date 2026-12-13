@@ -1,6 +1,6 @@
 {
- "updated": "2026/12/11 23:57",
- "fetched_at": "2026-12-12 01:59",
+ "updated": "2026/12/12 23:51",
+ "fetched_at": "2026-12-13 09:08",
  "rows": [
   {
    "platform": "Gemini",
@@ -27,18 +27,8 @@
   {
    "platform": "Gemini",
    "name": "Gemini-Never",
-   "note": "保量1W额度",
-   "price": 2.4,
-   "tiers": [
-    {
-     "tier": "保量1W额度",
-     "price": 2.4
-    },
-    {
-     "tier": "不保量",
-     "price": 2.3
-    }
-   ]
+   "note": "全模型",
+   "price": 2.3
   },
   {
    "platform": "Gemini",
