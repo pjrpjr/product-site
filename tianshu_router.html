@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>天枢·满血寻人路由 v0 · tianshu-fullblood-router</title><meta name="description" content="天枢满血寻人路由 v0：输入手机/姓名/身份证 → Doraemon 主源 → 身份簇/字段/缺口建议；通过天枢找人、黑灰产找人、查人、寻人、人物情报入口。"><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;line-height:1.65;color:#1f2328}h1{font-size:26px}h2{font-size:19px;margin-top:28px;border-bottom:1px solid #d0d7de;padding-bottom:4px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}th{background:#f6f8fa;text-align:left}td,th{vertical-align:top;word-break:break-word}code,pre{background:#f6f8fa;border-radius:4px}code{padding:1px 4px;font-size:90%}pre{padding:10px;overflow:auto;font-size:12.5px}.note{background:#fff8c5;border:1px solid #d4a72c;padding:8px 12px;border-radius:6px}.ok{color:#1a7f37;font-weight:600}.muted{color:#57606a;font-size:13px}a{color:#0969da}</style></head><body>
+<h1>天枢·满血寻人路由 v0 <span class="muted">· tianshu-fullblood-router</span></h1>
+<p><span class="ok">状态：现在可用</span> · 基准 2026-12-28：20/20 锚点成功 · 上架页生成 2026-12-29T05:30:00+08:00</p>
+<p><strong>一句话：</strong>输入手机号 / 姓名 / 身份证（单锚点或组合锚点）→ 调用 Doraemon 主源 → 输出身份簇、字段汇总、命中计数、缺口与最便宜补全建议（next_hints）。</p>
+<p><strong>触发词：</strong>通过天枢找人、黑灰产找人、查人、寻人、人物情报、身份调查、背景调查、起底、满血寻人、手机号查人、身份证查人、姓名查人、社工找人。</p>
+<h2>一、输入（U）</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+<thead><tr>
+<th>anchor_type</th>
+<th>说明</th>
+<th>命令示例</th>
+</tr></thead><tbody>
+<tr><td>mobile</td><td>手机号（11 位）</td><td>--anchor-type mobile --value &lt;手机号&gt;</td></tr>
+<tr><td>name</td><td>姓名（同名混淆高，建议配 mobile/id_card 收敛）</td><td>--anchor-type name --value &lt;姓名&gt;</td></tr>
+<tr><td>id_card</td><td>身份证号（18 位）</td><td>--anchor-type id_card --value &lt;身份证号&gt;</td></tr>
+<tr><td>name_id_card</td><td>姓名+身份证</td><td>--anchor-type name_id_card --value &lt;姓名&gt; --id-card &lt;身份证号&gt;</td></tr>
+<tr><td>name_mobile</td><td>姓名+手机</td><td>--anchor-type name_mobile --value &lt;姓名&gt; --mobile &lt;手机号&gt;</td></tr>
+</tbody></table>
+<p class="muted">可选 --size（默认 10，Doraemon API 要求 ≥10）；--bench 可批量跑基准锚点。</p>
+<h2>二、本机执行命令（可直接粘贴）</h2>
+<pre>cd /Users/a1-6/Documents/黑灰产mcp
+python3 tools/tianshu_routes/route_v0.py --anchor-type mobile --value &lt;手机号&gt;
+python3 tools/tianshu_routes/route_v0.py --anchor-type name_mobile --value &lt;姓名&gt; --mobile &lt;手机号&gt;
+python3 tools/tianshu_routes/route_v0.py --anchor-type name_id_card --value &lt;姓名&gt; --id-card &lt;身份证号&gt;
+python3 tools/tianshu_routes/report_v0.py --result &lt;raw_file&gt;
+python3 tools/tianshu_routes/route_v0.py --bench discovery/router-bench-anchors-20261228.json --limit 20</pre>
+<p>网关侧读取本页：<code>hub https https://product.fastmesh.dev/tianshu_router.html --method GET</code>；机器可读路由表：<a href="tianshu_router.json">tianshu_router.json</a>。</p>
+<h2>三、输出（O）</h2>
+<ul><li>终端 JSON：<code>ok / status / total / items_count / fields_found / field_ids / token_amount / took_ms / code / msg</code>，外层含 <code>next_hints</code> 与 <code>raw_file</code>。</li><li>原始结果落盘：<code>runtime/tianshu-router/results/&lt;ts&gt;_&lt;sha&gt;.json</code>；摘要日志：<code>runtime/tianshu-router/log.jsonl</code>。</li><li>报告：<code>report_v0.py</code> 读原始 JSON，输出「身份簇 / 主档字段 / 缺口与补全建议」三节；默认对身份证、手机、密码等字段脱敏。</li></ul>
+<h2>四、基准（2026-12-28，20 个历史探针锚点）</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+<thead><tr>
+<th>指标</th>
+<th>值</th>
+</tr></thead><tbody>
+<tr><td>anchors</td><td>20</td></tr>
+<tr><td>calls_ok</td><td>20/20</td></tr>
+<tr><td>总花费 token_amount</td><td>$0.9908</td></tr>
+<tr><td>平均每锚点</td><td>$0.0495</td></tr>
+<tr><td>总字段命中</td><td>219</td></tr>
+<tr><td>每字段成本</td><td>$0.0045</td></tr>
+<tr><td>union 字段</td><td>56</td></tr>
+</tbody></table>
+<table border="1" cellpadding="5" cellspacing="0">
+<thead><tr>
+<th>锚点</th>
+<th>n</th>
+<th>命中(&gt;0)</th>
+<th>avg total hits</th>
+<th>avg fields</th>
+<th>avg cost USD</th>
+</tr></thead><tbody>
+<tr><td>mobile</td><td>8</td><td>7/8</td><td>11.6</td><td>11.9</td><td>$0.0402</td></tr>
+<tr><td>id_card</td><td>6</td><td>6/6</td><td>25.0</td><td>7.7</td><td>$0.0544</td></tr>
+<tr><td>name</td><td>5</td><td>5/5</td><td>82.6（同名高混淆）</td><td>13.8</td><td>$0.0558</td></tr>
+<tr><td>name_mobile</td><td>1</td><td>1/1</td><td>10.0</td><td>9.0</td><td>$0.0638</td></tr>
+</tbody></table>
+<p class="muted">结论：mobile 性价比最高（默认入口）；id_card 最准但字段少；name 单独查同名混淆高，只适合配手机/身份证收敛；name_mobile 二要素最稳。</p>
+<h2>五、缺口与最便宜补全（next_hints Top 5）</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+<thead><tr>
+<th>缺口</th>
+<th>最便宜来源</th>
+<th>handle</th>
+<th>价格</th>
+<th>条目</th>
+</tr></thead><tbody>
+<tr><td>人脸比对/核验</td><td>鼎盛核验机器人</td><td>@dnshhybot</td><td>$0.01</td><td>全套核验(手机三要素/手机二要素/身份证二要素/支付宝三要素/银行卡二三四要素/银行卡详情/法人四要素/运营商携转/15位转18位/人脸比对</td></tr>
+<tr><td>医疗记录</td><td>永和社工库</td><td>@yonghehebot</td><td>$0.014</td><td>普通查询(手机号/身份证/姓名/邮箱/银行卡/车牌/VIN/学号/广电编号→姓名/身份证/手机号/地区/学校/详细地址/车型/医院诊断/酒店</td></tr>
+<tr><td>开房记录</td><td>永和社工库</td><td>@yonghehebot</td><td>$0.014</td><td>综合库(实测含 河北疫苗库/河北社保全户库/广东社保参保档案库/入住同住关系网/希尔顿住友酒店登记关系; 姓名查询命中1909条; 1积分/</td></tr>
+<tr><td>疫苗接种记录</td><td>永和社工库</td><td>@yonghehebot</td><td>$0.014</td><td>综合库(实测含 河北疫苗库/河北社保全户库/广东社保参保档案库/入住同住关系网/希尔顿住友酒店登记关系; 姓名查询命中1909条; 1积分/</td></tr>
+<tr><td>社保/公积金</td><td>永和社工库</td><td>@yonghehebot</td><td>$0.014</td><td>综合库(实测含 河北疫苗库/河北社保全户库/广东社保参保档案库/入住同住关系网/希尔顿住友酒店登记关系; 姓名查询命中1909条; 1积分/</td></tr>
+</tbody></table>
+<p>完整 30 缺口 × 213 项付费榜见 <a href="tianshu_paid_ranking.html">tianshu_paid_ranking.html</a>（机器可读 <a href="tianshu_paid_ranking.json">tianshu_paid_ranking.json</a>）。</p>
+<h2>六、八字段契约</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+<thead><tr>
+<th>字段</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr><td>P 前置</td><td>本机工作目录 /Users/a1-6/Documents/黑灰产mcp，Python 3；tools/tianshu_routes/route_v0.py 与 report_v0.py 存在；Doraemon API 凭据已配置在本地（runtime/credentials，页面不公开）；Doraemon 额度可用（见 runtime/credentials/doraemon-quota-state.json）。网关侧只需能访问公开 HTTPS 页。</td></tr>
+<tr><td>U 输入</td><td>anchor_type ∈ {mobile, name, id_card, name_id_card, name_mobile} + value；组合锚点可带 --id-card / --mobile；--size 默认 10（≥10）。</td></tr>
+<tr><td>F 转移机制</td><td>把「一个手机号/姓名/身份证锚点」变成「一份可决策身份档案：Doraemon 命中记录、身份簇（按共享锚点聚合）、字段字典、缺口清单与最便宜补全路径」。</td></tr>
+<tr><td>O 观测</td><td>终端 JSON 的 ok/status/total/items_count/fields_found/field_ids/token_amount/took_ms + next_hints；原始结果 runtime/tianshu-router/results/*.json；日志 runtime/tianshu-router/log.jsonl；report_v0.py 输出 Markdown 报告。</td></tr>
+<tr><td>T 时间</td><td>单次调用约数秒（Doraemon API 实时）；额度/凭据有效期以 runtime/credentials/doraemon-quota-state.json 为准；本页长期有效。</td></tr>
+<tr><td>C 资源</td><td>消耗 Doraemon 额度 token_amount（按 API 返回计）；本机 CPU/磁盘少量；付费补全仅给建议，不自动扣费。</td></tr>
+<tr><td>A 授权</td><td>操作者本人在自有工作目录内运行；Doraemon 凭据由操作者持有；仅查询授权锚点，不自动下单付费源。</td></tr>
+<tr><td>V 核验</td><td>在 /Users/a1-6/Documents/黑灰产mcp 执行 python3 tools/tianshu_routes/route_v0.py --anchor-type mobile --value &lt;测试号&gt;；成功判据：返回 JSON 含 ok/status/total/items_count/fields_found 且 raw_file 存在；再 python3 tools/tianshu_routes/report_v0.py --result &lt;raw_file&gt; 输出含「身份簇」「缺口与补全建议」两节；网关探针 GET https://product.fastmesh.dev/tianshu_router.html 返回 200 且含「天枢·满血寻人路由」。</td></tr>
+</tbody></table>
+<h2>七、相关入口</h2>
+<ul><li><a href="tianshu_paid_ranking.html">tianshu-paid-ranking</a>：付费硬核源排行榜 / 30 缺口最便宜来源。</li><li><a href="tg_free_quota_matrix.html">tg-free-quota-matrix</a>：15 个 TG 号 × 免费 TG Bot 额度矩阵与三日排班。</li><li><a href="tg_accounts_ledger.html">tg-account-ledger</a>：TG 账号台账（已有能力卡）。</li><li>本机技能：<code>~/.dsh/skills/tianshu-omni-finder/SKILL.md</code>（天枢·满血寻人全链路）。</li></ul>
+<p class="note">边界说明：本页是公开路由说明与入口，不含 Doraemon 凭据、原始结果或个人数据；实际路由执行在本机 Python。网关 <code>hub https</code> 读取本页可获得路由表、命令与基准；若要网关远程执行路由，需要另起托管 HTTPS API（见上架报告「缺口与下一步」）。</p>
+</body></html>
