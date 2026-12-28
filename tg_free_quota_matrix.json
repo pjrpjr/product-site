@@ -1,0 +1,71 @@
+{
+  "schema": "tg-free-quota-matrix/v0.1",
+  "generated_at": "2026-12-28T22:20:00+08:00",
+  "accounts_total": 18,
+  "primary_reserved": [
+    "nava",
+    "avila"
+  ],
+  "production_reserved": [
+    "fast5"
+  ],
+  "farm_accounts_15": [
+    "fast1",
+    "fast2",
+    "fast3",
+    "fast4",
+    "hs-daniel",
+    "hs-anna",
+    "dm-angel",
+    "dm-254771383593",
+    "dm-254771065881",
+    "dm-254770930118",
+    "dm-254771055401",
+    "dm-254771283650",
+    "dm-254771450328",
+    "dm-254771456905",
+    "dm-254775762199"
+  ],
+  "bots": {
+    "dnshhybot": {
+      "per_account_per_day": 3,
+      "x15_per_day": 45
+    },
+    "DnshZhBOT": {
+      "per_account_per_day": {
+        "大头照": 1,
+        "法人": 1,
+        "电子营业执照": 10,
+        "名下号": 500,
+        "银行卡开户行": 500
+      },
+      "x15_per_day": {
+        "大头照": 15,
+        "法人": 15,
+        "电子营业执照": 150,
+        "名下号": 7500,
+        "银行卡开户行": 7500
+      }
+    },
+    "yonghehebot": {
+      "new_user_points": 5,
+      "sign_points_per_day": 2,
+      "x15_one_time_points": 75,
+      "x15_per_day_points": 30
+    },
+    "xiaoumianfeidatoubot": {
+      "sign_points_per_day": 1,
+      "x15_per_day": 15
+    },
+    "kongke2bot": {
+      "new_user_points": 10,
+      "x15_one_time_points": 150
+    },
+    "tianjige": {
+      "per_day": 1,
+      "x15_per_day": 15
+    }
+  },
+  "rollout": "Day1 dnshhybot+register DnshZh; Day2 +DnshZh free items+永和/小u签到; Day3 大规模500次+空壳试点",
+  "risk": "PEER_FLOOD stop 24h; per account <=15 msgs/day; interval 20-90s; no nava/avila/fast5"
+}
