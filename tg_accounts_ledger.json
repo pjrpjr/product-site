@@ -1,0 +1,155 @@
+{
+ "name": "TG 账号资源台账 (tg_account_ledger)",
+ "updated": "2026-12-28T18:44:12.919897",
+ "api_id": 2040,
+ "api_hash": "b18441a1ff607e10a989891a5462e627",
+ "proxy": "socks5://127.0.0.1:7890",
+ "notes": "统一能力网关 hub_search('TG号资源'/'tg-account-ledger') 可找到；所有 session 文件 0600。Telethon 用 python3.12。",
+ "accounts": [
+  {
+   "id": "nava",
+   "name": "Nava",
+   "phone": "+14246301270",
+   "tg_user_id": 8397797063,
+   "source": "operator",
+   "cost_usd": null,
+   "ulp_onboarded": true,
+   "status": "active",
+   "roles": [
+    "外联",
+    "ULP搜索"
+   ],
+   "note": "主号，日发外联/客户沟通用"
+  },
+  {
+   "id": "avila",
+   "name": "Avila",
+   "phone": "+14302330370",
+   "tg_user_id": 8002888366,
+   "source": "operator",
+   "cost_usd": null,
+   "ulp_onboarded": true,
+   "status": "active",
+   "roles": [
+    "外联",
+    "ULP搜索"
+   ]
+  },
+  {
+   "id": "fast1",
+   "name": "Manish",
+   "phone": "+18654854157",
+   "tg_user_id": 8095280537,
+   "source": "HStora #5449 1-3y USA",
+   "cost_usd": 1.4,
+   "order": "676001",
+   "ulp_onboarded": true,
+   "status": "active",
+   "roles": [
+    "ULP搜索"
+   ]
+  },
+  {
+   "id": "fast2",
+   "name": "Indra",
+   "phone": "+18654854360",
+   "tg_user_id": 7633606107,
+   "source": "HStora #5449",
+   "cost_usd": 1.4,
+   "order": "676001",
+   "ulp_onboarded": true,
+   "status": "active"
+  },
+  {
+   "id": "fast3",
+   "name": "kundan",
+   "phone": "+18654858453",
+   "tg_user_id": 8369755948,
+   "source": "HStora #5449",
+   "cost_usd": 1.4,
+   "order": "676001",
+   "ulp_onboarded": true,
+   "status": "active"
+  },
+  {
+   "id": "fast4",
+   "name": "Janaki",
+   "phone": "+18722796975",
+   "tg_user_id": 7895171020,
+   "source": "HStora #5449",
+   "cost_usd": 1.4,
+   "order": "676001",
+   "ulp_onboarded": true,
+   "status": "active"
+  },
+  {
+   "id": "fast5",
+   "name": "Ganapati",
+   "phone": "+18782312256",
+   "tg_user_id": 7991853547,
+   "source": "HStora #5449",
+   "cost_usd": 1.4,
+   "order": "676001",
+   "ulp_onboarded": true,
+   "status": "active"
+  },
+  {
+   "id": "hs-daniel",
+   "name": "Daniel",
+   "phone": "+15313020292",
+   "tg_user_id": 8966817773,
+   "source": "HStora #5284 14d USA",
+   "cost_usd": 0.55,
+   "order": "707584",
+   "ulp_onboarded": true,
+   "status": "active"
+  },
+  {
+   "id": "hs-anna",
+   "name": "Anna",
+   "phone": "+15313020313",
+   "tg_user_id": 8780166251,
+   "source": "HStora #5284 14d USA",
+   "cost_usd": 0.55,
+   "order": "707584",
+   "ulp_onboarded": true,
+   "status": "active"
+  },
+  {
+   "id": "dm-angel",
+   "name": "Angel",
+   "phone": "+254771283247",
+   "tg_user_id": 9133926745,
+   "source": "DataMoll Kenya autoreg $0.43",
+   "cost_usd": 0.43,
+   "order": "PO9612405",
+   "ulp_onboarded": true,
+   "status": "active",
+   "ulp_today": "3/3"
+  },
+  {
+   "id": "dm-254771383593",
+   "name": "Angel",
+   "phone": "+254771383593",
+   "tg_user_id": 9211706956,
+   "source": "DataMoll Kenya autoreg $0.43",
+   "cost_usd": 0.43,
+   "order": "PO9406173",
+   "ulp_onboarded": true,
+   "status": "active",
+   "ulp_today": "3/3"
+  },
+  {
+   "id": "dm-254771065881",
+   "name": "Angel",
+   "phone": "+254771065881",
+   "tg_user_id": 9098781324,
+   "source": "DataMoll Kenya autoreg $0.43",
+   "cost_usd": 0.43,
+   "order": "PO9406173",
+   "ulp_onboarded": true,
+   "status": "active",
+   "ulp_today": "3/3"
+  }
+ ]
+}
