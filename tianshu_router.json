@@ -1,0 +1,140 @@
+{
+  "schema": "tianshu-router-public/v0.1",
+  "name": "tianshu-fullblood-router",
+  "generated_at": "2026-12-29T05:30:00+08:00",
+  "status": "现在可用",
+  "trigger_phrases": [
+    "通过天枢找人",
+    "黑灰产找人",
+    "查人",
+    "寻人",
+    "人物情报",
+    "身份调查",
+    "背景调查",
+    "起底",
+    "满血寻人",
+    "手机号查人",
+    "身份证查人",
+    "姓名查人",
+    "社工找人"
+  ],
+  "anchor_types": {
+    "mobile": "手机号（11 位）",
+    "name": "姓名（同名混淆高，建议配 mobile/id_card 收敛）",
+    "id_card": "身份证号（18 位）",
+    "name_id_card": "姓名+身份证（--value 姓名 --id-card 身份证号）",
+    "name_mobile": "姓名+手机（--value 姓名 --mobile 手机号）"
+  },
+  "cli": {
+    "cwd": "/Users/a1-6/Documents/黑灰产mcp",
+    "route": "python3 tools/tianshu_routes/route_v0.py --anchor-type <type> --value <value> [--id-card <id>] [--mobile <mobile>] [--size 10]",
+    "report": "python3 tools/tianshu_routes/report_v0.py --result <raw_file>",
+    "bench": "python3 tools/tianshu_routes/route_v0.py --bench discovery/router-bench-anchors-20261228.json --limit 20"
+  },
+  "outputs": {
+    "stdout": [
+      "ok",
+      "status",
+      "total",
+      "items_count",
+      "fields_found",
+      "field_ids",
+      "token_amount",
+      "took_ms",
+      "code",
+      "msg",
+      "next_hints",
+      "raw_file"
+    ],
+    "raw_file": "runtime/tianshu-router/results/<ts>_<sha>.json",
+    "log": "runtime/tianshu-router/log.jsonl",
+    "report_sections": [
+      "身份簇",
+      "主档字段",
+      "缺口与补全建议"
+    ]
+  },
+  "baseline": {
+    "date": "2026-12-28",
+    "anchors": 20,
+    "calls_ok": 20,
+    "total_token_amount_usd": 0.9908,
+    "avg_cost_per_anchor_usd": 0.0495,
+    "fields_found_sum": 219,
+    "cost_per_field_usd": 0.0045,
+    "union_fields": 56,
+    "by_anchor_type": {
+      "mobile": {
+        "n": 8,
+        "hit": 7,
+        "avg_total": 11.6,
+        "avg_fields": 11.9,
+        "avg_cost_usd": 0.0402
+      },
+      "id_card": {
+        "n": 6,
+        "hit": 6,
+        "avg_total": 25.0,
+        "avg_fields": 7.7,
+        "avg_cost_usd": 0.0544
+      },
+      "name": {
+        "n": 5,
+        "hit": 5,
+        "avg_total": 82.6,
+        "avg_fields": 13.8,
+        "avg_cost_usd": 0.0558
+      },
+      "name_mobile": {
+        "n": 1,
+        "hit": 1,
+        "avg_total": 10.0,
+        "avg_fields": 9.0,
+        "avg_cost_usd": 0.0638
+      }
+    }
+  },
+  "next_hints_top5": [
+    {
+      "gap": "人脸比对/核验",
+      "source": "鼎盛核验机器人",
+      "handle": "@dnshhybot",
+      "price_usd": 0.01,
+      "item": "全套核验(手机三要素/手机二要素/身份证二要素/支付宝三要素/银行卡二三四要素/银行卡详情/法人四要素/运营商携转/15位转18位/人脸比对; 今日免费3/3次, 超出0.01U/次)"
+    },
+    {
+      "gap": "医疗记录",
+      "source": "永和社工库",
+      "handle": "@yonghehebot",
+      "price_usd": 0.014,
+      "item": "普通查询(手机号/身份证/姓名/邮箱/银行卡/车牌/VIN/学号/广电编号→姓名/身份证/手机号/地区/学校/详细地址/车型/医院诊断/酒店偏好/网贷档案/平安投保等; 1积分/次, 翻页免费, 查不到不扣分)"
+    },
+    {
+      "gap": "开房记录",
+      "source": "永和社工库",
+      "handle": "@yonghehebot",
+      "price_usd": 0.014,
+      "item": "综合库(实测含 河北疫苗库/河北社保全户库/广东社保参保档案库/入住同住关系网/希尔顿住友酒店登记关系; 姓名查询命中1909条; 1积分/次)"
+    },
+    {
+      "gap": "疫苗接种记录",
+      "source": "永和社工库",
+      "handle": "@yonghehebot",
+      "price_usd": 0.014,
+      "item": "综合库(实测含 河北疫苗库/河北社保全户库/广东社保参保档案库/入住同住关系网/希尔顿住友酒店登记关系; 姓名查询命中1909条; 1积分/次)"
+    },
+    {
+      "gap": "社保/公积金",
+      "source": "永和社工库",
+      "handle": "@yonghehebot",
+      "price_usd": 0.014,
+      "item": "综合库(实测含 河北疫苗库/河北社保全户库/广东社保参保档案库/入住同住关系网/希尔顿住友酒店登记关系; 姓名查询命中1909条; 1积分/次)"
+    }
+  ],
+  "related": [
+    "tianshu-paid-ranking",
+    "tg-free-quota-matrix",
+    "tg-account-ledger"
+  ],
+  "note": "公开路由说明与入口；Doraemon 凭据、原始结果、个人数据不公开；实际执行在本机 Python。"
+}
