@@ -1,0 +1,12 @@
+{
+  "schema": "tianshu-live-sources/v0.1",
+  "updated": "2026-12-29T19:45:00+08:00",
+  "sources": [
+    "Doraemon fast5 ($860.7392)",
+    "ShowAPI slot1 (L0 100/day,1QPS)",
+    "Jisu slot1 (IP query 500,499 left)",
+    "15 TG bot free matrix"
+  ],
+  "entry": "hub task submit --queue tianshu-router --json {\"anchor_type\":\"mobile\",\"value\":\"<anchor>\"}",
+  "ci_entry": "hub task submit --queue ci-task-queue --json {\"fixture\":\"F-001\"}"
+}
