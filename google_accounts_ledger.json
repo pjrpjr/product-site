@@ -1,0 +1,97 @@
+{
+ "name": "Google/Gmail 账号资源台账 (google_accounts_ledger)",
+ "updated": "2026-12-29T20:09:42.004596",
+ "notes": "AccsZone 批量购买的 Gmail 账号（8 个）。统一能力网关 hub_search(\"google账号台账\"/\"google-accounts-ledger\") 可找到本页；本页不含密码/2FA。凭据在本机 reslib（id: google-acc-<localpart>，含 email/password/totp 或 app_password）及 ~/Downloads/order-*.txt（0600）。",
+ "accounts": [
+  {
+   "id": "google-muala424",
+   "email": "muala424@gmail.com",
+   "source": "accszone.com",
+   "order": "#354950",
+   "product": "Buy Aged Gmail Accounts (2023) – SMS Verified & 2FA Enabled | USA IP | Backup Email Included",
+   "two_fa": "App Password",
+   "backup_email_included": true,
+   "credentials_ref": "reslib:google-acc-muala424",
+   "manager": "no"
+  },
+  {
+   "id": "google-patrickkaur3629",
+   "email": "patrickkaur3629@gmail.com",
+   "source": "accszone.com",
+   "order": "#369850",
+   "product": "Gmail Accounts | Created 2026 | Random Gender | 2FA Enabled | Previously Used in Other Services",
+   "two_fa": "TOTP",
+   "backup_email_included": false,
+   "credentials_ref": "reslib:google-acc-patrickkaur3629",
+   "manager": "yes",
+   "tier": "FREE"
+  },
+  {
+   "id": "google-diannafaqk5",
+   "email": "diannafaqk5@gmail.com",
+   "source": "accszone.com",
+   "order": "#373092",
+   "product": "Gmail Accounts | Created 2026 | Random Gender | 2FA Enabled | Previously Used in Other Services",
+   "two_fa": "TOTP",
+   "backup_email_included": false,
+   "credentials_ref": "reslib:google-acc-diannafaqk5",
+   "manager": "yes",
+   "tier": "ULTRA"
+  },
+  {
+   "id": "google-uliempeter89",
+   "email": "uliempeter89@gmail.com",
+   "source": "accszone.com",
+   "order": "#373710",
+   "product": "Gmail Accounts | Registered in 2025 | Long-Life | 2FA Enabled | Previously Used in Other Services",
+   "two_fa": "TOTP",
+   "backup_email_included": false,
+   "credentials_ref": "reslib:google-acc-uliempeter89",
+   "manager": "no"
+  },
+  {
+   "id": "google-rsmaidabino",
+   "email": "rsmaidabino@gmail.com",
+   "source": "accszone.com",
+   "order": "#373710",
+   "product": "Gmail Accounts | Registered in 2025 | Long-Life | 2FA Enabled | Previously Used in Other Services",
+   "two_fa": "TOTP",
+   "backup_email_included": false,
+   "credentials_ref": "reslib:google-acc-rsmaidabino",
+   "manager": "no"
+  },
+  {
+   "id": "google-garudpramila7",
+   "email": "garudpramila7@gmail.com",
+   "source": "accszone.com",
+   "order": "#373713",
+   "product": "Gmail Accounts | Created in 2020–2025 | Random Gender | 2FA Enabled | Backup Email Included | Mixed",
+   "two_fa": "App Password",
+   "backup_email_included": true,
+   "credentials_ref": "reslib:google-acc-garudpramila7",
+   "manager": "no"
+  },
+  {
+   "id": "google-lethal120810",
+   "email": "lethal120810@gmail.com",
+   "source": "accszone.com",
+   "order": "#379156",
+   "product": "Gmail Accounts | Created 2021–2026 | Random Registration Year | 2FA Enabled | App Password Included",
+   "two_fa": "TOTP",
+   "backup_email_included": false,
+   "credentials_ref": "reslib:google-acc-lethal120810",
+   "manager": "no"
+  },
+  {
+   "id": "google-mdsujon100mm",
+   "email": "mdsujon100mm@gmail.com",
+   "source": "accszone.com",
+   "order": "#393210",
+   "product": "Gmail Accounts | Registered in 2025 | Mixed Registration Dates | 2FA Included | Recovery Email",
+   "two_fa": "App Password",
+   "backup_email_included": false,
+   "credentials_ref": "reslib:google-acc-mdsujon100mm",
+   "manager": "no"
+  }
+ ]
+}
