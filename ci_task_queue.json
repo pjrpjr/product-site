@@ -1,0 +1,5 @@
+{
+  "schema": "ci-task-queue-page/v0.1",
+  "name": "ci-task-queue",
+  "endpoint": "hub task submit --queue ci-task-queue --json {\"fixture\":\"F-001\"}"
+}
