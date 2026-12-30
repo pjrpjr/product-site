@@ -51,5 +51,11 @@
 4. **第二层补验收**：让一个没参与过的 Agent 仅凭 SOP-01 独立投出 1 份申请并留下证据。
 5. **观察窗口**：OTF 专员 2027-01-04 返岗；5 位学者回复待查。
 
-## 网关条目
-- 工具层：`ogib-120-geospatial-integrity-audit` → `prop_fe9b87cfb1fd`（LIVE_PROMOTED，四门 PASS，gap `gap-academic-arb-three-layer`）
+## 网关条目（已上架，全部 LIVE_PROMOTED）
+| 层 | 网关名称 | proposal_id | 路由 | 探针 |
+|---|---|---|---|---|
+| 第一层 工具库 | `ogib-120-geospatial-integrity-audit` | `prop_fe9b87cfb1fd` | https://raw.githubusercontent.com/pjrpjr/geospatial-reporting-checks/main/benchmark/README.md | 200，含 OGIB-120 |
+| 第二层 方法库 | `academic-shell-grant-application-sop` | `prop_bae7937c8dde` | https://product.fastmesh.dev/academic_arb_three_layers.html | 200，含「第二层：办事方法库」 |
+| 第三层 经验库 | `academic-arb-grant-field-notes` | `prop_77d6fba9f996` | https://product.fastmesh.dev/academic_arb_three_layers.html | 200，含「第三层：经营经验库」 |
+
+> 说明：网关的 `layer` 字段目前对三条都记为 `atomic`（网关只认这一种 layer）；三层区分由名称、描述与公开页章节承载。三条均为 `business_evidence=probe_only / 尚未核验`，尚未有独立 Receipt 晋升 verified。
