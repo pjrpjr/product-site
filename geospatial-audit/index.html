@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geospatial Data Integrity Audit — fixed-scope integrity review</title>
+<meta name="description" content="Fixed-scope audit of geospatial dataset manifests: CRS, nodata, units, extent, time, tile hashes, checksums, provenance. Machine-readable findings + plain report.">
+<style>
+body{margin:0;background:#f7f5ef;color:#14201b;font:17px/1.7 Georgia,serif}
+.wrap{max-width:820px;margin:0 auto;padding:64px 24px 80px}
+h1{font-size:40px;line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
+.lead{font-size:20px;color:#4c5f57;margin:0 0 28px}
+h2{font-size:21px;margin:40px 0 10px}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
+.card{border:1px solid #d9d6ca;border-radius:12px;padding:18px;background:#fffdf7}
+.price{display:block;font-size:30px;font-weight:700;margin:6px 0}
+.mut{color:#57685f;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
+td,th{border-bottom:1px solid #d9d6ca;padding:8px 4px;text-align:left;vertical-align:top}
+th{color:#57685f;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+a{color:#1f6b4f}
+.cta{background:#14201b;color:#f0f5f1;border-radius:12px;padding:20px 22px;margin:26px 0}
+.cta a{color:#9fe6c4}
+.note{border-left:3px solid #c9a227;background:#fffbea;padding:12px 16px;font-size:15px;margin:18px 0}
+footer{margin-top:46px;padding-top:16px;border-top:1px solid #d9d6ca;color:#57685f;font-size:13px}
+code{background:#ecebe3;padding:1px 5px;border-radius:4px;font-size:90%}
+</style></head>
+<body><div class="wrap">
+<header>
+<div style="font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#1f6b4f">FastMesh Research Collective · Fixed-scope service</div>
+<h1>Geospatial Data Integrity Audit</h1>
+<p class="lead">Before a map, dataset or model misleads a decision — know whether your geospatial data still means what it claims. We audit dataset manifests for silent corruption and undocumented changes: CRS, nodata sentinels, units, extent, time alignment, tile hashes, checksums, value statistics and provenance.</p>
+</header>
+
+<h2>What you receive</h2>
+<ul>
+<li><strong>Machine-readable findings (JSON)</strong> — every finding has code, severity, field, expected vs observed value.</li>
+<li><strong>Plain-language report</strong> — what changed, why it matters, and the exact reproduction command.</li>
+<li><strong>30-minute walkthrough call</strong> with the person who ran the audit.</li>
+<li><strong>One re-audit after your fixes</strong> within 14 days.</li>
+</ul>
+<p>Our audit engine is open source (MIT) and benchmarked on <a href="https://github.com/pjrpjr/geospatial-reporting-checks/tree/main/benchmark">OGIB-120</a>: 120 synthetic manifest cases, 10 tamper classes + controls, 120/120 exact match. You can run <code>audit.py</code> yourself; a paid audit buys an independent run, a written report, and a named reviewer accountable for the result.</p>
+
+<h2>Pricing</h2>
+<div class="price-grid">
+<div class="card"><span class="mut">Single dataset</span><span class="price">USD 299</span><span class="mut">One dataset manifest vs. reference baseline. Findings JSON + written report + 30-min call + one re-audit.</span></div>
+<div class="card"><span class="mut">Portfolio review</span><span class="price">USD 1,200</span><span class="mut">Up to 6 related datasets. Per-dataset findings, portfolio summary, 60-min call, one re-audit.</span></div>
+<div class="card"><span class="mut">Baseline construction (add-on)</span><span class="price">USD 150</span><span class="mut">We build the trusted reference manifest from your public dataset and document every assumption.</span></div>
+</div>
+<p class="mut">Introductory pricing for the first clients. Larger and recurring engagements quoted separately.</p>
+
+<h2>What we need from you</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Dataset manifest or public source</td><td>A manifest JSON (crs, bbox, nodata, units, times, tile hashes, value statistics, provenance) or a public dataset URL we can extract it from.</td></tr>
+<tr><td>Reference baseline</td><td>Your expected/trusted values. If you do not have one, add Baseline construction.</td></tr>
+<tr><td>Purpose</td><td>What decision or report the audit supports (short description is enough).</td></tr>
+</table>
+<p><strong>Turnaround:</strong> 5 business days after payment and complete inputs.</p>
+
+<h2>Limits — read before ordering</h2>
+<div class="note">This is a <strong>manifest-level integrity audit</strong>. It detects documented and undocumented changes in the fields above. It does <strong>not</strong> perform pixel-level steganography detection or satellite-image forensics, and it is not a legal certification or a guarantee of data accuracy. Findings state expected vs observed and a reproduction command so you can verify them independently.</div>
+
+<div class="cta">
+<h2 style="margin-top:0;color:#fff">Order</h2>
+<p>Email <strong>research@research.fastmesh.dev</strong> with subject <strong>“Geospatial Integrity Audit”</strong> and include the dataset link(s) and the reference baseline if you have one. We will confirm scope and send an invoice (USDT/USDC invoice on request, or bank transfer).</p>
+<p class="mut" style="color:#b9cbbf">First run is paid in advance. If the audit cannot produce findings because inputs are unusable, you get a full refund.</p>
+</div>
+
+<h2>Public proof</h2>
+<ul>
+<li><a href="https://github.com/pjrpjr/geospatial-reporting-checks">github.com/pjrpjr/geospatial-reporting-checks</a> — MIT-licensed audit engine + OGIB-120 benchmark</li>
+<li><a href="https://geospatial-checks.fastmesh.dev/">geospatial-checks.fastmesh.dev</a> — live reporting-checks demo</li>
+<li><a href="/academic_arb_three_layers.html">Three-layer retrospective</a> — the team's operating notes</li>
+</ul>
+
+<footer>FastMesh Research Collective · Independent computational research · <a href="mailto:research@research.fastmesh.dev">research@research.fastmesh.dev</a> · Plain static page; no trackers.</footer>
+</div></body></html>
