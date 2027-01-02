@@ -1,7 +1,7 @@
 {
  "name": "Google/Gmail 账号资源台账 (google_accounts_ledger)",
  "updated": "2026-12-29T20:09:42.004596",
- "notes": "AccsZone 批量购买的 Gmail 账号（8 个）。统一能力网关 hub_search(\"google账号台账\"/\"google-accounts-ledger\") 可找到本页；本页不含密码/2FA。凭据在本机 reslib（id: google-acc-<localpart>，含 email/password/totp 或 app_password）及 ~/Downloads/order-*.txt（0600）。",
+ "notes": "AccsZone 批量购买的 Gmail 账号（8 个）。统一能力网关 hub_search(\"google账号台账\"/\"google-accounts-ledger\") 可找到本页；本页不含密码/2FA。凭据在本机 reslib（id: google-acc-<localpart>，含 email/password/totp 或 app_password）及 ~/Downloads/order-*.txt（0600）。 关联台账：google_linked_accounts_ledger（用 Google 账号登录的其他平台账号，https://product.fastmesh.dev/google_linked_accounts_ledger.html）",
  "accounts": [
   {
    "id": "google-muala424",
