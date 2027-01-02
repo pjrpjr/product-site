@@ -1,0 +1,213 @@
+{
+ "name": "google-linked-accounts-ledger",
+ "updated": "2027-01-02 12:03:38",
+ "notes": "本页只含元数据（服务名、关联 Google 账号、登录方式、会话状态、凭据引用位置），不含密码/2FA。凭据在本机 reslib（google-acc-<localpart>）或 ~/.dsh/secrets/（0600）。完整台账（含账号标识与证据）在本机 /Users/a1-6/Downloads/Google_AI_Ultra/google_linked_accounts_ledger.json。",
+ "accounts": [
+  {
+   "email": "patrickkaur3629@gmail.com",
+   "chrome_profile": "Profile 9 (窗口名 Patrick (123))",
+   "antigravity": true,
+   "credentials_ref": "reslib:google-acc-patrickkaur3629"
+  },
+  {
+   "email": "garudpramila7@gmail.com",
+   "chrome_profile": "Profile 11",
+   "antigravity": false,
+   "credentials_ref": "reslib:google-acc-garudpramila7"
+  },
+  {
+   "email": "lethal120810@gmail.com",
+   "chrome_profile": "Profile 12",
+   "antigravity": false,
+   "credentials_ref": "reslib:google-acc-lethal120810"
+  },
+  {
+   "email": "lana.lewis.1216@gmail.com",
+   "chrome_profile": "Profile 13 (Lana)",
+   "antigravity": true,
+   "credentials_ref": "~/.dsh/secrets/fi-account-lana.lewis.1216.txt（2027-01-02 補入 reslib:google-acc-lana.lewis.1216）"
+  },
+  {
+   "email": "diannafaqk5@gmail.com",
+   "chrome_profile": "",
+   "antigravity": true,
+   "credentials_ref": "reslib:google-acc-diannafaqk5 (+ ~/.dsh/secrets/fi-diana-account.txt)"
+  },
+  {
+   "email": "mdsujon100mm@gmail.com",
+   "chrome_profile": "",
+   "antigravity": false,
+   "credentials_ref": "reslib:google-acc-mdsujon100mm"
+  },
+  {
+   "email": "muala424@gmail.com",
+   "chrome_profile": "",
+   "antigravity": false,
+   "credentials_ref": "reslib:google-acc-muala424"
+  },
+  {
+   "email": "uliempeter89@gmail.com",
+   "chrome_profile": "",
+   "antigravity": false,
+   "credentials_ref": "reslib:google-acc-uliempeter89"
+  },
+  {
+   "email": "rsmaidabino@gmail.com",
+   "chrome_profile": "",
+   "antigravity": false,
+   "credentials_ref": "reslib:google-acc-rsmaidabino"
+  },
+  {
+   "email": "hhgy30100@gmail.com",
+   "chrome_profile": "",
+   "antigravity": true,
+   "credentials_ref": "Antigravity Manager OAuth token（无明文密码记录）"
+  },
+  {
+   "email": "admin@quickmeshdev.com",
+   "chrome_profile": "",
+   "antigravity": true,
+   "credentials_ref": "~/Downloads/Google_AI_Ultra/antigravity_turbo_quickmesh.py（工作区管理员密码在该脚本内）"
+  },
+  {
+   "email": "admin@fast-mesh-dev.com",
+   "chrome_profile": "",
+   "antigravity": true,
+   "credentials_ref": "Antigravity Manager OAuth token / platform_pipeline inbox json"
+  },
+  {
+   "email": "jdysubrg@guerrillamailblock.com",
+   "chrome_profile": "",
+   "antigravity": true,
+   "credentials_ref": "Antigravity Manager OAuth token"
+  },
+  {
+   "email": "panjinrun@gmail.com",
+   "chrome_profile": "Default（金润）",
+   "antigravity": false,
+   "credentials_ref": "发件邮箱（reslib:smtp-gmail）"
+  }
+ ],
+ "linked_services": [
+  {
+   "service": "OpenAI ChatGPT",
+   "host": "chatgpt.com / auth.openai.com",
+   "google_account": "patrickkaur3629@gmail.com",
+   "login": "Google OAuth (idp=google-oauth2)",
+   "status": "verified"
+  },
+  {
+   "service": "Open Design",
+   "host": "open-design.ai / amr-api.open-design.ai",
+   "google_account": "patrickkaur3629@gmail.com",
+   "login": "Google / better-auth session",
+   "status": "cookie_present_unverified"
+  },
+  {
+   "service": "Abliteration / Abliterator",
+   "host": "abliteration.ai / abliterator.ai / auth.abliterator.ai",
+   "google_account": "patrickkaur3629@gmail.com",
+   "login": "Cloudflare Access (wos-session)",
+   "status": "cookie_present_unverified"
+  },
+  {
+   "service": "Daytona",
+   "host": "auth.daytona.io / daytona.io",
+   "google_account": "patrickkaur3629@gmail.com",
+   "login": "OAuth",
+   "status": "cookie_present_unverified"
+  },
+  {
+   "service": "Amazon",
+   "host": "amazon.com",
+   "google_account": "patrickkaur3629@gmail.com",
+   "login": "session-id / session-token",
+   "status": "cookie_present_unverified"
+  },
+  {
+   "service": "SoftwarePays",
+   "host": "softwarepays.com",
+   "google_account": "patrickkaur3629@gmail.com",
+   "login": "laravel_session",
+   "status": "cookie_present_unverified"
+  },
+  {
+   "service": "7777777api",
+   "host": "ai.7777777api.com",
+   "google_account": "patrickkaur3629@gmail.com",
+   "login": "账号密码（Chrome 保存）",
+   "status": "password_saved"
+  },
+  {
+   "service": "Treg (hub)",
+   "host": "treg.to",
+   "google_account": "patrickkaur3629@gmail.com；lethal120810@gmail.com",
+   "login": "Google 登录 / session",
+   "status": "cookie_present_unverified"
+  },
+  {
+   "service": "Context7",
+   "host": "context7.com / accounts.context7.com",
+   "google_account": "lethal120810@gmail.com",
+   "login": "Clerk (Google)",
+   "status": "cookie_present_unverified"
+  },
+  {
+   "service": "GitHub",
+   "host": "github.com",
+   "google_account": "lana.lewis.1216@gmail.com",
+   "login": "cookie",
+   "status": "session_likely_expired"
+  },
+  {
+   "service": "Stripe",
+   "host": "stripe.com / dashboard.stripe.com",
+   "google_account": "lana.lewis.1216@gmail.com",
+   "login": "cookie",
+   "status": "session_likely_expired"
+  },
+  {
+   "service": "79card",
+   "host": "79card.com",
+   "google_account": "lana.lewis.1216@gmail.com",
+   "login": "cookie",
+   "status": "cookie_present_unverified"
+  },
+  {
+   "service": "SalesSmartly",
+   "host": "salesmartly.com",
+   "google_account": "lana.lewis.1216@gmail.com",
+   "login": "cookie",
+   "status": "cookie_present_unverified"
+  },
+  {
+   "service": "Poshan Abhiyaan (印度 gov ICDS 门户)",
+   "host": "poshanabhiyaan.gov.in / www.poshanabhiyaan.gov.in",
+   "google_account": "garudpramila7@gmail.com",
+   "login": "账号密码（Chrome 保存）",
+   "status": "password_saved"
+  },
+  {
+   "service": "PMMVY WCD (印度 gov 孕产妇福利门户)",
+   "host": "pmmvy.wcd.gov.in",
+   "google_account": "garudpramila7@gmail.com",
+   "login": "账号密码（Chrome 保存）",
+   "status": "password_saved"
+  },
+  {
+   "service": "ICDS MH Android App (com.awzpact.icdsmh.fsms)",
+   "host": "android://…com.awzpact.icdsmh.fsms",
+   "google_account": "garudpramila7@gmail.com",
+   "login": "账号密码（Chrome 保存）",
+   "status": "password_saved"
+  }
+ ],
+ "linked_social": [
+  {
+   "platform": "Reddit",
+   "handle": "u/Interesti9g_Wash789",
+   "google_account": "mdsujon100mm@gmail.com",
+   "status": "active"
+  }
+ ]
+}
